@@ -1,0 +1,966 @@
+/* =====================================================================
+   SAURER EasySpin HMI Theme — Exact 1024×768 Industrial 4:3 Frame
+   ===================================================================== */
+
+:root {
+  --hmi-w: 1024px;
+  --hmi-h: 768px;
+
+  --red-top: #E02E31;
+  --red-mid: #C61D21;
+  --red-bot: #991316;
+  --saurer-red: #B81D24;
+
+  --hdr-blue-dark: #25467A;
+  --hdr-blue-mid: #3B649B;
+  --hdr-blue-light: #6C94C8;
+
+  --ws-bg: #C7CEE0;
+  --ws-bg-alt: #C2CADC;
+  --ws-panel: #CDD4E6;
+  --ws-border: #7C88A0;
+  --ws-border-light: #EEF2FA;
+
+  --btn-top: #F2F5FB;
+  --btn-mid: #DCE2F0;
+  --btn-bot: #BAC4DA;
+  --btn-active-top: #FFFFFF;
+  --btn-active-bot: #DCE5F4;
+  --btn-border: #63738E;
+
+  --tbl-hdr: #4A70A8;
+  --tbl-hdr-dark: #3B5B8C;
+  --tbl-sel: #FDE9EA;
+  --tbl-row: #E7ECF6;
+  --tbl-row-alt: #DCE3F1;
+
+  --txt-main: #454C5A;
+  --txt-label: #484F5E;
+  --txt-muted: #7F8CA3;
+  --txt-white: #FFFFFF;
+
+  --led-green: #22C522;
+  --led-green-dark: #158015;
+  --led-red: #E11D24;
+  --led-yellow: #EAB308;
+  --led-blue: #1D7EE0;
+  --led-off: #9CA7BA;
+
+  --hmi-font: "Segoe UI", "Arial", "Helvetica Neue", Tahoma, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0F1115;
+  font-family: var(--hmi-font);
+  color: var(--txt-main);
+  user-select: none;
+}
+
+/* Viewport stage */
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 46px;
+  padding-bottom: 8px;
+  background: radial-gradient(circle at center, #1E2128 0%, #0E1014 80%);
+}
+
+body.pure-capture .stage {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.stage.compare-side-by-side {
+  gap: 14px;
+  padding: 54px 14px 14px;
+}
+
+/* Outer black industrial bezel */
+.hmi-bezel {
+  position: relative;
+  width: calc(var(--hmi-w) + 28px);
+  height: calc(var(--hmi-h) + 28px);
+  padding: 14px;
+  background: linear-gradient(145deg, #25282E 0%, #121418 55%, #0A0B0E 100%);
+  border-radius: 10px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 2px #090A0D;
+  transform-origin: center center;
+  flex-shrink: 0;
+}
+
+/* Exact 1024×768 HMI Screen */
+.hmi-screen {
+  position: relative;
+  width: var(--hmi-w);
+  height: var(--hmi-h);
+  background: #DFE4F0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #3C424E;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== 1. TOP HEADER BAR (74px) ===== */
+.hmi-header {
+  position: relative;
+  height: 74px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  background: linear-gradient(90deg, #1E3E72 0%, #2B5E9C 42%, #88A0C2 63%, #DFE2E9 73%, #E5E7EC 100%);
+  border-bottom: 1px solid #8A96AC;
+  overflow: hidden;
+}
+
+.hmi-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 100%);
+  pointer-events: none;
+}
+
+/* EasySpin red block */
+.easyspin-logo {
+  position: relative;
+  width: 156px;
+  height: 74px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #D5272B 0%, #BC1A1E 56%, #941114 100%);
+  border-top: 2px solid #F2F4F8;
+  border-left: 2px solid #F2F4F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 0 6px rgba(0,0,0,0.28), inset -1px 0 0 rgba(255,255,255,0.18);
+  z-index: 2;
+}
+
+.easyspin-logo span {
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+  margin-top: -6px;
+}
+
+/* 6 Main Module Buttons */
+.main-nav {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 13px 0 0 3px;
+  z-index: 2;
+  height: 68px;
+}
+
+.main-nav-btn {
+  width: 85px;
+  height: 52px;
+  padding: 2px;
+  border: 1px solid #425578;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #D2DAE9 0%, #B8C4DA 58%, #A4B3CC 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.85),
+    0 1px 2px rgba(0,0,0,0.24);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: filter 0.1s;
+}
+
+.main-nav-btn:hover {
+  filter: brightness(1.06);
+}
+
+.main-nav-btn.active {
+  background: linear-gradient(180deg, #FAFCFF 0%, #E7EEF8 60%, #CFDCEF 100%);
+  border-color: #2E4670;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 0 0 1px rgba(255,255,255,0.85),
+    0 1px 4px rgba(15,35,70,0.28);
+}
+
+.main-nav-btn svg {
+  width: 68px;
+  height: 44px;
+}
+
+/* SAURER. Wordmark on right */
+.saurer-logo {
+  margin-left: auto;
+  padding-right: 30px;
+  padding-top: 22px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.saurer-logo span {
+  font-family: "Arial Black", "Segoe UI", Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: var(--saurer-red);
+}
+
+/* ===== 2. SUB-TAB PILL BAR (42px) ===== */
+.hmi-subbar {
+  position: relative;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 42px;
+  background: linear-gradient(180deg, #C7D0E0 0%, #B4C0D4 48%, #C4CEE0 100%);
+  border-bottom: 1px solid #8A98B0;
+}
+
+.pill-bar {
+  position: relative;
+  height: 38px;
+  margin-top: -18px;
+  width: 760px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #F0F3FA 0%, #C4CEE0 22%, #8A9AB8 68%, #637494 100%);
+  border: 1px solid #596987;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,0.9),
+    0 2px 4px rgba(0,0,0,0.22);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.pill-tab {
+  position: relative;
+  height: 34px;
+  min-width: 136px;
+  padding: 0 22px;
+  border: none;
+  background: transparent;
+  color: #36455E;
+  font-family: var(--hmi-font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.12s;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.65);
+}
+
+.pill-tab:hover {
+  color: #16243D;
+}
+
+.pill-tab.active {
+  background: linear-gradient(180deg, #F6F9FE 0%, #DDE5F3 45%, #B9C7DF 88%, #9AAACA 100%);
+  color: #4D6285;
+  font-weight: 500;
+  border-left: 1px solid rgba(255,255,255,0.75);
+  border-right: 1px solid rgba(99,118,152,0.45);
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.92);
+}
+
+.pill-tab.disabled-role {
+  opacity: 0.38;
+}
+
+.pill-tab + .pill-tab::before {
+  content: none;
+}
+
+/* 3 metallic round buttons on right */
+.sys-buttons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: -16px;
+  z-index: 6;
+}
+
+.round-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #536480;
+  background: radial-gradient(circle at 38% 28%, #FFFFFF 0%, #CBD5E7 45%, #8B9AB6 85%, #657692 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.95),
+    0 2px 4px rgba(0,0,0,0.32);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.round-btn:hover {
+  filter: brightness(1.06);
+}
+
+.round-btn:active,
+.round-btn.active {
+  background: radial-gradient(circle at 42% 35%, #DCEBFA 0%, #9BB9E0 55%, #5E83B5 100%);
+  box-shadow: inset 0 2px 4px rgba(25,50,90,0.45);
+}
+
+.round-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== 3. STATUS STRIP (34px) ===== */
+.hmi-status {
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 20px 0 16px;
+  background: linear-gradient(180deg, #FDFEFF 0%, #F1F4F9 60%, #E4E9F2 100%);
+  border-bottom: 1px solid #A7B3C7;
+  font-size: 13.5px;
+  color: #46536A;
+}
+
+.st-machine {
+  width: 248px;
+  font-weight: 600;
+  color: #4F5D75;
+}
+
+.st-icons {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.st-icon-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-shift {
+  margin-left: 52px;
+  width: 30px;
+  font-weight: 600;
+  color: #4F5D75;
+}
+
+.st-meters {
+  width: 112px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #3D4A60;
+}
+
+.st-user {
+  margin-left: 42px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #3D4A60;
+  min-width: 135px;
+}
+
+.st-clock {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #46536A;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 4. MAIN WORKSPACE ===== */
+.hmi-workspace-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 6px 10px 8px 10px;
+  background: linear-gradient(180deg, #C2CADC 0%, #CCD3E4 100%);
+  position: relative;
+}
+
+.hmi-left-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hmi-frame {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  border: 1.5px solid #7C88A0;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.65), 1px 1px 0 rgba(255,255,255,0.5);
+  background: var(--ws-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.hmi-main-col {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.hmi-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  padding: 10px 12px;
+}
+
+/* Right vertical icon sidebar — sits OUTSIDE .hmi-frame, fixed 64px buttons */
+.hmi-rightbar {
+  width: 118px;
+  flex-shrink: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 0 4px;
+  align-self: flex-start;
+}
+
+.rightbar-btn {
+  flex: 0 0 60px;
+  height: 60px;
+  position: relative;
+  border: 1px solid #7F8CA6;
+  border-bottom: none;
+  background: linear-gradient(180deg, #CFD6E6 0%, #B8C2D8 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  font-family: var(--hmi-font);
+  font-size: 13px;
+  color: #424A59;
+}
+
+.rightbar-btn:last-child {
+  border-bottom: 1px solid #7F8CA6;
+}
+
+.rightbar-btn:hover {
+  background: linear-gradient(180deg, #DAE1F0 0%, #C4CEE2 100%);
+}
+
+.rightbar-btn.active {
+  background: linear-gradient(180deg, #F3F4F9 0%, #EAEBF2 68%, #DFDFE9 100%);
+  border-color: #5E6B84;
+  margin-left: -2px;
+  margin-right: -2px;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(35,45,65,0.22);
+  font-weight: 600;
+  z-index: 2;
+}
+
+.rightbar-btn .flyout-arrow {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: #262C38;
+}
+
+.rightbar-btn.locked {
+  color: #8492A8;
+  background: linear-gradient(180deg, #D3DBEB 0%, #C5CEE0 100%);
+}
+
+/* Bottom sub-tab bar (Winding / Aux) — sits BELOW .hmi-frame, right-aligned */
+.hmi-bottombar {
+  height: 54px;
+  margin-top: 5px;
+  flex-shrink: 0;
+  background: transparent;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.bottombar-btn {
+  width: 112px;
+  border: 1px solid #7E8BA5;
+  border-right: none;
+  background: linear-gradient(180deg, #CFD7E8 0%, #B7C2D8 62%, #ABB7D0 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.68);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  position: relative;
+}
+
+.bottombar-btn-wide {
+  width: 174px;
+}
+
+.bottombar-btn:last-child {
+  border-right: 1px solid #7E8BA5;
+}
+
+.bottombar-btn:hover {
+  background: linear-gradient(180deg, #DCE3F2 0%, #C4CFE4 100%);
+}
+
+.bottombar-btn.active {
+  background: linear-gradient(180deg, #F6F7FB 0%, #ECEEF5 65%, #DFE3EE 100%);
+  border-color: #5D6A82;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(35,45,65,0.18);
+  margin-bottom: -2px;
+  z-index: 2;
+}
+
+/* ===== 5. FOOTER BAR (68px) ===== */
+.hmi-footer {
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 26px 6px 18px;
+  background: linear-gradient(180deg, #FAFBFD 0%, #F1F4F9 60%, #E3E8F2 100%);
+  border-top: 1px solid #96A4BC;
+  font-size: 13.5px;
+  color: #49566D;
+}
+
+.footer-logs {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  min-height: 44px;
+}
+
+.footer-log-line {
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.footer-clock {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: #46536A;
+}
+
+/* ===== COMMON HMI CONTROLS ===== */
+.hmi-input {
+  height: 40px;
+  min-width: 90px;
+  padding: 0 10px;
+  border: 1px solid #969FB3;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #EAEBF2 0%, #E1E3EC 100%);
+  box-shadow: inset 1px 1px 2px rgba(70,80,105,0.22), 1px 1px 0 rgba(255,255,255,0.72);
+  font-family: var(--hmi-font);
+  font-size: 14px;
+  font-weight: 400;
+  color: #454B58;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.1s, background 0.1s;
+}
+
+.hmi-input:hover:not(.disabled) {
+  border-color: #3A64A0;
+  background: #F4F5FA;
+}
+
+.hmi-input.disabled {
+  background: #D6DBE8;
+  border-color: #A2ABBE;
+  color: #8A93A5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.hmi-btn {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #5F6F8C;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #F6F8FD 0%, #DCE3F2 55%, #BFC9DE 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 1px 2px rgba(0,0,0,0.18);
+  font-family: var(--hmi-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #263348;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hmi-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+  border-color: #2E5288;
+}
+
+.hmi-btn:active:not(:disabled) {
+  background: linear-gradient(180deg, #CBD6EA 0%, #DCE4F3 100%);
+  box-shadow: inset 0 1px 3px rgba(30,45,75,0.3);
+}
+
+.hmi-btn.active {
+  border-color: #268426;
+  box-shadow: inset 0 0 0 2px #40C140, inset 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.hmi-dropdown {
+  position: relative;
+  min-width: 118px;
+  height: 38px;
+  padding: 0 28px 0 12px;
+  border: 1px solid #5F6F8C;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #F6F8FD 0%, #DCE3F2 60%, #C2CCE0 100%);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(0,0,0,0.15);
+  font-family: var(--hmi-font);
+  font-size: 13.5px;
+  color: #2A3548;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.hmi-dropdown::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  margin-top: -2px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #2A3548;
+}
+
+.hmi-dropdown.disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.hmi-led {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0,0,0,0.45);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.6);
+  flex-shrink: 0;
+}
+
+.hmi-led.green { background: radial-gradient(circle at 35% 30%, #A8F5A8, #24C424 55%, #117A11); }
+.hmi-led.red   { background: radial-gradient(circle at 35% 30%, #FFAAAA, #E11D24 55%, #8F1014); }
+.hmi-led.yellow{ background: radial-gradient(circle at 35% 30%, #FFF4A8, #F0C419 55%, #9D7906); }
+.hmi-led.blue  { background: radial-gradient(circle at 35% 30%, #A8D4FF, #1E7BE0 55%, #0D4B94); }
+.hmi-led.off   { background: radial-gradient(circle at 35% 30%, #D5DCE8, #9EA9BC 65%, #738096); }
+
+.hmi-led-lg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Label helper */
+.hmi-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--txt-label);
+  line-height: 1.25;
+}
+
+.hmi-unit {
+  font-size: 13px;
+  font-weight: 400;
+  color: #4A5160;
+  min-width: 38px;
+}
+
+.hmi-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2E3B52;
+  text-align: center;
+}
+
+.hmi-check-box {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #5D6D88;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #16243D;
+}
+
+/* Doffer/Conveyor common top-left status header */
+.doffer-head {
+  font-size: 13.5px;
+  color: #36455E;
+  line-height: 1.4;
+}
+
+.doffer-head .dt-title {
+  font-size: 15.5px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #2E3B52;
+}
+
+.doffer-head table {
+  border-collapse: collapse;
+}
+
+.doffer-head td {
+  padding: 1px 16px 1px 0;
+  font-size: 13px;
+}
+
+/* Scrollbar 4-button pad (S2, D6) */
+.hmi-scroll-col {
+  width: 42px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #C6CEE0;
+  border-right: 1px solid #7E8BA3;
+}
+
+.hmi-scroll-hdr {
+  height: 44px;
+  background: linear-gradient(180deg, #5A7EB4 0%, #3F649B 100%);
+  border-bottom: 1.5px solid #2D4A78;
+  flex-shrink: 0;
+}
+
+.hmi-scroll-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.hmi-scroll-btn {
+  height: 42px;
+  border: 1px solid #7A88A2;
+  border-left: none;
+  border-right: none;
+  background: linear-gradient(180deg, #EEF2FA 0%, #CFD7E8 55%, #B8C4DC 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #2A3446;
+}
+
+.hmi-scroll-btn:hover { filter: brightness(1.05); }
+.hmi-scroll-btn:active { background: #B8C4DC; }
+
+.hmi-page-ind {
+  height: 26px;
+  background: #D4DCEB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #3A465C;
+}
+
+/* Progress bars */
+.hmi-progress {
+  position: relative;
+  height: 12px;
+  border: 1px solid #5F6F8C;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #E6EBF5 0%, #FFFFFF 100%);
+  overflow: hidden;
+}
+
+.hmi-progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.2s ease;
+}
+
+.hmi-progress-fill.yellow { background: linear-gradient(180deg, #FFE45C 0%, #F2BA16 100%); }
+.hmi-progress-fill.green  { background: linear-gradient(180deg, #8BEF6A 0%, #37B827 100%); }
+.hmi-progress-fill.red    { background: linear-gradient(180deg, #FF7066 0%, #D91E23 100%); }
+
+/* Tooltip highlight mode when "?" is active */
+.help-mode [data-tip] {
+  outline: 1.5px dashed rgba(29, 98, 200, 0.72);
+  outline-offset: 2px;
+  cursor: help !important;
+}
+
+.help-mode [data-tip]:hover {
+  outline: 2px solid #D1282C;
+  background-color: rgba(255, 248, 205, 0.35);
+}
+
+/* In-HMI Modal (Numpad / Login / Dropdown selector) */
+.hmi-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 30, 50, 0.45);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hmi-modal {
+  min-width: 320px;
+  background: linear-gradient(180deg, #DCE3F2 0%, #C2CCE0 100%);
+  border: 2px solid #3C5888;
+  border-radius: 6px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.48), inset 0 1px 0 #FFFFFF;
+  overflow: hidden;
+}
+
+.hmi-modal-hdr {
+  background: linear-gradient(180deg, #4F76B0 0%, #2D4D82 100%);
+  color: #FFFFFF;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hmi-modal-body {
+  padding: 14px;
+}
+
+.numpad-display {
+  width: 100%;
+  height: 46px;
+  background: #FFFFFF;
+  border: 2px solid #5D6E8A;
+  border-radius: 3px;
+  padding: 0 12px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: right;
+  line-height: 42px;
+  color: #1A2840;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.numpad-meta {
+  font-size: 12px;
+  color: #3D4D68;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.numpad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.numpad-key {
+  height: 46px;
+  border: 1px solid #5B6C88;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #DDE4F3 60%, #BCC8DF 100%);
+  font-family: var(--hmi-font);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1D2B42;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(0,0,0,0.18);
+}
+
+.numpad-key:hover { filter: brightness(1.05); }
+.numpad-key:active { background: #B8C4DC; }
+
+.numpad-key.key-ok {
+  background: linear-gradient(180deg, #71DB6A 0%, #37A830 100%);
+  color: #FFFFFF;
+  border-color: #216E1C;
+  grid-row: span 2;
+  height: auto;
+}
+
+.numpad-key.key-cancel {
+  background: linear-gradient(180deg, #F06D70 0%, #C42529 100%);
+  color: #FFFFFF;
+  border-color: #821417;
+}
+
+.numpad-key.key-fn {
+  background: linear-gradient(180deg, #E2E8F5 0%, #B8C5DC 100%);
+  font-size: 14px;
+}
+
+.numpad-key.key-wide {
+  grid-column: span 2;
+}

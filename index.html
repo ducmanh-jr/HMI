@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive static web replica of the SAURER EasySpin ring spinning HMI (20 screens, Vietnamese &amp; English, 100% offline)." />
+  <title>SAURER EasySpin — HMI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C61D21'/%3E%3Ctext x='32' y='41' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3EES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/hmi-theme.css" />
+  <link rel="stylesheet" href="css/hmi-screens.css" />
+  <link rel="stylesheet" href="css/wrapper-ui.css" />
+</head>
+<body>
+  <!-- Collapsed Wrapper Control Buttons (outside pure HMI) -->
+  <div class="wrapper-top-bar">
+    <button type="button" class="wrapper-lang-btn" id="wrapper-lang-btn" title="Chuyển đổi Tiếng Việt / English">
+      <span data-lang-pill="vi">VI</span>
+      <span class="lang-sep">|</span>
+      <span data-lang-pill="en">EN</span>
+    </button>
+    <button type="button" class="wrapper-toggle-btn" id="wrapper-toggle-btn" title="Mở công cụ đối chiếu ảnh, chuyển nhanh 20 màn hình & chú thích Tiếng Việt">
+      <span class="dot-live"></span>
+      <span>⚙ Công cụ HMI</span>
+    </button>
+  </div>
+
+  <!-- Sliding Tools Drawer -->
+  <aside class="wrapper-drawer" id="wrapper-drawer"></aside>
+
+  <!-- Help Mode Banner -->
+  <div class="help-banner" id="help-banner">Chế độ giải thích Tiếng Việt đang bật — Rê chuột vào ô có viền nét đứt để xem ý nghĩa (bấm ? để tắt)</div>
+
+  <!-- Floating Tooltip -->
+  <div class="vi-tooltip-box" id="vi-tooltip-box"></div>
+
+  <!-- Toast -->
+  <div class="hmi-toast" id="hmi-toast"></div>
+
+  <!-- Subtle hint on narrow portrait phones -->
+  <div class="mobile-rotate-hint">Xoay ngang điện thoại để xem rõ nhất</div>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage">
+    <div class="hmi-bezel" id="hmi-bezel">
+      <div class="hmi-screen" id="hmi-screen">
+        <!-- 1. Header -->
+        <header class="hmi-header" id="hmi-header"></header>
+        <!-- 2. Sub-tab Pill Bar -->
+        <div class="hmi-subbar" id="hmi-subbar"></div>
+        <!-- 3. Status Strip -->
+        <div class="hmi-status" id="hmi-status"></div>
+        <!-- 4. Workspace -->
+        <div class="hmi-workspace-wrap">
+          <div class="hmi-left-area">
+            <div class="hmi-frame">
+              <div class="hmi-main-col">
+                <div class="hmi-content" id="hmi-content"></div>
+              </div>
+            </div>
+            <div class="hmi-bottombar" id="hmi-bottombar"></div>
+          </div>
+          <aside class="hmi-rightbar" id="hmi-rightbar"></aside>
+          <!-- Reference image overlay layer -->
+          <div class="ref-overlay-layer" id="ref-overlay"></div>
+        </div>
+        <!-- 5. Footer -->
+        <footer class="hmi-footer" id="hmi-footer"></footer>
+        <!-- 6. In-HMI Modal Root (Numpad / Login / Choice) -->
+        <div id="hmi-modal-root"></div>
+      </div>
+    </div>
+
+    <!-- Side-by-side reference comparison panel -->
+    <section class="ref-side-panel" id="ref-side-panel"></section>
+  </main>
+
+  <!-- Zero-module, 100% file:// compatible scripts -->
+  <script defer src="js/data-defaults.js"></script>
+  <script defer src="js/data-tooltips-vi.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/numpad.js"></script>
+  <script defer src="js/svg-charts.js"></script>
+  <script defer src="js/svg-schematics.js"></script>
+  <script defer src="js/screens-spinning.js"></script>
+  <script defer src="js/screens-doffer.js"></script>
+  <script defer src="js/screens-conveyor.js"></script>
+  <script defer src="js/screens-machine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
