@@ -60,7 +60,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #0F1115;
+  background: #CFE5FC;
   font-family: var(--hmi-font);
   color: var(--txt-main);
   user-select: none;
@@ -76,9 +76,22 @@ html, body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding-top: 46px;
-  padding-bottom: 8px;
-  background: radial-gradient(circle at center, #1E2128 0%, #0E1014 80%);
+  padding: 52px 10px 56px;
+  background: linear-gradient(155deg, #E2F0FF 0%, #CFE5FC 52%, #BEDBFA 100%);
+}
+
+.stage.is-zoomed {
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  -webkit-overflow-scrolling: touch;
+  padding: 56px 14px 64px;
+}
+
+.hmi-zoom-sizer {
+  position: relative;
+  flex-shrink: 0;
+  margin: auto;
 }
 
 body.pure-capture .stage {
@@ -91,19 +104,20 @@ body.pure-capture .stage {
   padding: 54px 14px 14px;
 }
 
-/* Outer black industrial bezel */
+/* Outer light blue-silver frame */
 .hmi-bezel {
   position: relative;
   width: calc(var(--hmi-w) + 28px);
   height: calc(var(--hmi-h) + 28px);
   padding: 14px;
-  background: linear-gradient(145deg, #25282E 0%, #121418 55%, #0A0B0E 100%);
-  border-radius: 10px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #E7F0FA 55%, #D2E3F4 100%);
+  border: 1px solid #B5CCE4;
+  border-radius: 14px;
   box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.85),
-    inset 0 1px 1px rgba(255, 255, 255, 0.12),
-    inset 0 0 0 2px #090A0D;
-  transform-origin: center center;
+    0 16px 40px rgba(30, 64, 118, 0.14),
+    0 3px 10px rgba(30, 64, 118, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  transform-origin: top left;
   flex-shrink: 0;
 }
 

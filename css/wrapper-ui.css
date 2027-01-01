@@ -5,77 +5,103 @@
 .wrapper-top-bar {
   position: fixed;
   top: 8px;
-  right: 12px;
+  right: 14px;
   z-index: 200;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #C5DAF0;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 6px 20px rgba(30, 64, 118, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.wrapper-lang-btn {
-  height: 34px;
-  padding: 0 11px;
-  border-radius: 17px;
-  border: 1px solid rgba(255,255,255,0.22);
-  background: rgba(24, 30, 42, 0.86);
-  color: #9AA6BC;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-  transition: background 0.15s, border-color 0.15s;
-}
-
-.wrapper-lang-btn:hover {
-  background: rgba(42, 65, 108, 0.96);
-  border-color: rgba(140, 185, 255, 0.55);
-}
-
-.wrapper-lang-btn .lang-sep {
-  opacity: 0.4;
-  font-weight: 400;
-}
-
-.wrapper-lang-btn [data-lang-pill].active {
-  color: #FFFFFF;
-  text-shadow: 0 0 8px rgba(120, 180, 255, 0.8);
-}
-
-.wrapper-toggle-btn {
-  height: 34px;
-  padding: 0 13px;
-  border-radius: 17px;
-  border: 1px solid rgba(255,255,255,0.22);
-  background: rgba(24, 30, 42, 0.86);
-  color: #E8EEF9;
+.wrapper-nav-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334E6E;
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 12.5px;
   font-weight: 600;
+  letter-spacing: 0.1px;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-  transition: background 0.15s, border-color 0.15s;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
 }
 
-.wrapper-toggle-btn:hover {
-  background: rgba(42, 65, 108, 0.96);
-  border-color: rgba(140, 185, 255, 0.55);
+.wrapper-nav-btn svg {
+  flex-shrink: 0;
+  opacity: 0.88;
 }
 
-.wrapper-toggle-btn .dot-live {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3AD148;
-  box-shadow: 0 0 6px #3AD148;
+.wrapper-nav-btn:hover {
+  background: #EDF5FE;
+  color: #1D4ED8;
+}
+
+.wrapper-nav-btn.active {
+  background: linear-gradient(135deg, #2B6CB0 0%, #1D4ED8 100%);
+  border-color: rgba(29, 78, 216, 0.35);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+}
+
+.wrapper-nav-btn.active svg {
+  opacity: 1;
+}
+
+.wrapper-lang-btn {
+  height: 32px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid #C5DAF0;
+  background: #EFF6FF;
+  color: #64748B;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wrapper-lang-btn:hover {
+  border-color: #93C5FD;
+  background: #E5F0FD;
+}
+
+.wrapper-lang-btn .lang-sep {
+  display: none;
+}
+
+.wrapper-lang-btn [data-lang-pill] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: #64748B;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wrapper-lang-btn [data-lang-pill].active {
+  background: #FFFFFF;
+  color: #1D4ED8;
+  box-shadow: 0 1px 4px rgba(30, 64, 118, 0.14);
 }
 
 /* Sliding Drawer */
@@ -292,11 +318,12 @@
   z-index: 190;
   padding: 6px 16px;
   border-radius: 20px;
-  background: rgba(29, 78, 152, 0.94);
-  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #93C5FD;
+  color: #1E40AF;
   font-size: 12.5px;
   font-weight: 600;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+  box-shadow: 0 6px 20px rgba(30, 64, 118, 0.14);
   display: none;
 }
 
@@ -311,12 +338,14 @@
   right: 16px;
   z-index: 250;
   padding: 9px 15px;
-  border-radius: 6px;
-  background: rgba(22, 34, 54, 0.96);
-  color: #FFFFFF;
-  border-left: 4px solid #35C443;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #1E3A5F;
+  border: 1px solid #C5DAF0;
+  border-left: 4px solid #2563EB;
   font-size: 12.5px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(30, 64, 118, 0.16);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
@@ -339,9 +368,16 @@ body.pure-capture .wrapper-drawer,
 body.pure-capture .help-banner,
 body.pure-capture .vi-tooltip-box,
 body.pure-capture .hmi-toast,
-body.pure-capture .mobile-rotate-hint,
-body.pure-capture .ref-side-panel {
+body.pure-capture .zoom-bar,
+body.pure-capture .ref-side-panel,
+body.pure-capture .lichxich-stage {
   display: none !important;
+}
+
+body.pure-capture .hmi-zoom-sizer {
+  width: 1024px !important;
+  height: 768px !important;
+  margin: 0 !important;
 }
 
 body.pure-capture .stage {
@@ -366,29 +402,89 @@ body.pure-capture .hmi-screen {
   box-shadow: none;
 }
 
-/* Mobile portrait hint & responsive drawer/compare */
-.mobile-rotate-hint {
-  display: none;
+/* Floating Zoom Bar (− to +) for both EasySpin & Lịch xích */
+.zoom-bar {
   position: fixed;
-  bottom: 18px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 180;
-  padding: 7px 14px;
-  border-radius: 18px;
-  background: rgba(24, 30, 42, 0.88);
-  border: 1px solid rgba(140, 185, 255, 0.28);
-  color: #C9D5EA;
+  z-index: 195;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #C5DAF0;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 6px 20px rgba(30, 64, 118, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 12px;
-  white-space: nowrap;
-  pointer-events: none;
+  transition: bottom 0.16s ease;
 }
 
-@media (max-width: 600px) and (orientation: portrait) {
-  body:not(.pure-capture) .mobile-rotate-hint {
-    display: block;
-  }
+body.mode-lichxich .zoom-bar {
+  bottom: 66px;
+}
+
+.zoom-step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #C5DAF0;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.zoom-step-btn:hover {
+  background: #DBEAFE;
+  border-color: #93C5FD;
+}
+
+.zoom-step-btn:active {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.zoom-slider {
+  width: min(170px, 40vw);
+  height: 22px;
+  margin: 0;
+  accent-color: #2563EB;
+  cursor: pointer;
+}
+
+.zoom-reset-btn {
+  height: 26px;
+  min-width: 48px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid #D6E4F4;
+  background: #F8FBFF;
+  color: #1E3A5F;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.zoom-reset-btn:hover {
+  background: #EFF6FF;
+  color: #1D4ED8;
 }
 
 @media (max-width: 900px) {
@@ -401,10 +497,326 @@ body.pure-capture .hmi-screen {
     width: calc(100vw - 24px);
     max-width: none;
   }
-  .wrapper-lang-btn,
-  .wrapper-toggle-btn {
-    height: 32px;
+  .wrapper-top-bar {
+    right: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .wrapper-nav-btn,
+  .wrapper-lang-btn {
+    height: 30px;
     font-size: 11.5px;
     touch-action: manipulation;
+  }
+  .wrapper-nav-btn {
+    padding: 0 10px;
+  }
+  .wrapper-lang-btn [data-lang-pill] {
+    height: 22px;
+    min-width: 24px;
+    padding: 0 6px;
+  }
+}
+
+/* =====================================================================
+   Lịch xích 2027 Viewer — Excel 365 Bottom Sheet Tabs
+   ===================================================================== */
+.lichxich-stage {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 18px 14px;
+  background: linear-gradient(155deg, #E2F0FF 0%, #CFE5FC 52%, #BEDBFA 100%);
+  overflow: hidden;
+}
+
+.lichxich-stage.active {
+  display: flex;
+}
+
+.lx-frame {
+  width: min(1320px, calc(100vw - 36px));
+  height: calc(100dvh - 74px);
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid #B5CCE4;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 16px 40px rgba(30, 64, 118, 0.14),
+    0 3px 10px rgba(30, 64, 118, 0.07);
+}
+
+.lx-sheet-viewport {
+  flex: 1;
+  min-height: 0;
+  background: #FFFFFF;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 10px 56px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lx-sheet-viewport.zoomed {
+  display: block;
+  text-align: center;
+}
+
+.lx-sheet-img {
+  display: block;
+  background: #FFFFFF;
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lx-sheet-img.fit {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lx-sheet-img.zoomed {
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  cursor: zoom-out;
+}
+
+/* Excel 365-style bottom sheet switcher */
+.lx-excel-tabbar {
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 0 8px;
+  background: #E6E9ED;
+  border-top: 1px solid #CBD2D9;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.lx-tab-arrows {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 2px;
+  padding-right: 4px;
+  flex-shrink: 0;
+}
+
+.lx-arrow-btn {
+  width: 24px;
+  height: 28px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #52606D;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s, color 0.14s;
+}
+
+.lx-arrow-btn:hover:not(:disabled) {
+  background: #D6DCE2;
+  color: #1F2933;
+}
+
+.lx-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.lx-tabs-scroll {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.lx-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.lx-tab {
+  position: relative;
+  height: 36px;
+  margin-top: 4px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #3E4C59;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.14s, color 0.14s;
+}
+
+.lx-tab:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.55);
+  color: #1F2933;
+}
+
+/* Green Excel tab color matching screenshot */
+.lx-tab.lx-tab-green:not(.active) {
+  height: 34px;
+  margin: 5px 4px 0 0;
+  background: #00B050;
+  color: #000000;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.lx-tab.lx-tab-green:not(.active):hover {
+  background: #009D47;
+}
+
+/* Active Excel 365 raised white tab with green underline */
+.lx-tab.active {
+  height: 38px;
+  margin-top: -1px;
+  padding: 0 16px 2px;
+  background: #FFFFFF;
+  color: #111827;
+  font-weight: 600;
+  border: 1px solid #CBD2D9;
+  border-top-color: #FFFFFF;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+  z-index: 2;
+}
+
+.lx-tab.active .lx-tab-label {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+  border-bottom: 3px solid #107C41;
+}
+
+.lx-tab.lx-tab-green.active .lx-tab-label {
+  border-bottom-color: #00B050;
+}
+
+/* Subtle vertical separator between inactive tabs */
+.lx-tab-sep {
+  width: 1px;
+  height: 20px;
+  margin: 12px 1px 0;
+  background: #C4CBD2;
+  flex-shrink: 0;
+}
+
+.lx-tab.active + .lx-tab-sep,
+.lx-tab-sep:has(+ .lx-tab.active) {
+  opacity: 0;
+}
+
+/* Right utility controls inside bottom bar */
+.lx-tab-tools {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lx-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #CBD2D9;
+  border-radius: 7px;
+  overflow: hidden;
+  height: 28px;
+}
+
+.lx-tool-btn {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  border: none;
+  background: transparent;
+  color: #334E6E;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lx-tool-btn + .lx-tool-btn {
+  border-left: 1px solid #E2E8F0;
+}
+
+.lx-tool-btn:hover {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.lx-zoom-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  min-width: 68px;
+}
+
+.lx-pdf-btn {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  background: #107C41;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(16, 124, 65, 0.25);
+  transition: background 0.15s ease;
+}
+
+.lx-pdf-btn:hover {
+  background: #0B6132;
+}
+
+@media (max-width: 780px) {
+  .lichxich-stage {
+    padding: 52px 8px 8px;
+  }
+  .lx-frame {
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 60px);
+  }
+  .lx-tab {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  .lx-zoom-group {
+    display: none;
   }
 }

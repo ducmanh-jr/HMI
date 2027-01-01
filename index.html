@@ -6,21 +6,37 @@
   <meta name="description" content="Interactive static web replica of the SAURER EasySpin ring spinning HMI (20 screens, Vietnamese &amp; English, 100% offline)." />
   <title>SAURER EasySpin — HMI</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C61D21'/%3E%3Ctext x='32' y='41' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3EES%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="css/hmi-theme.css" />
+  <link rel="stylesheet" href="css/hmi-theme.css?v=4" />
   <link rel="stylesheet" href="css/hmi-screens.css" />
-  <link rel="stylesheet" href="css/wrapper-ui.css" />
+  <link rel="stylesheet" href="css/wrapper-ui.css?v=4" />
 </head>
 <body>
-  <!-- Collapsed Wrapper Control Buttons (outside pure HMI) -->
+  <!-- Top Floating Navigation Bar (outside pure HMI) -->
   <div class="wrapper-top-bar">
-    <button type="button" class="wrapper-lang-btn" id="wrapper-lang-btn" title="Chuyển đổi Tiếng Việt / English">
-      <span data-lang-pill="vi">VI</span>
-      <span class="lang-sep">|</span>
-      <span data-lang-pill="en">EN</span>
+    <button type="button" class="wrapper-nav-btn" id="wrapper-nav-lichxich" title="Mở bảng Lịch xích 2027">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="17" rx="2.5"></rect>
+        <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+        <line x1="8" y1="2.5" x2="8" y2="6"></line>
+        <line x1="16" y1="2.5" x2="16" y2="6"></line>
+        <rect x="7" y="13" width="3" height="2.6" rx="0.5" fill="currentColor" stroke="none"></rect>
+        <rect x="14" y="13" width="3" height="2.6" rx="0.5" fill="currentColor" stroke="none"></rect>
+      </svg>
+      <span>Lịch xích</span>
     </button>
-    <button type="button" class="wrapper-toggle-btn" id="wrapper-toggle-btn" title="Mở công cụ đối chiếu ảnh, chuyển nhanh 20 màn hình & chú thích Tiếng Việt">
-      <span class="dot-live"></span>
-      <span>⚙ Công cụ HMI</span>
+    <button type="button" class="wrapper-nav-btn active" id="wrapper-nav-easyspin" title="Giao diện máy kéo sợi SAURER EasySpin">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+        <line x1="8" y1="20" x2="16" y2="20"></line>
+        <line x1="12" y1="16" x2="12" y2="20"></line>
+        <polyline points="7 12 10 9 13 11 17 7"></polyline>
+      </svg>
+      <span>EasySpin</span>
+    </button>
+    <button type="button" class="wrapper-lang-btn" id="wrapper-lang-btn" title="Chuyển đổi English / Tiếng Việt">
+      <span data-lang-pill="en">EN</span>
+      <span class="lang-sep">|</span>
+      <span data-lang-pill="vi">VI</span>
     </button>
   </div>
 
@@ -36,12 +52,18 @@
   <!-- Toast -->
   <div class="hmi-toast" id="hmi-toast"></div>
 
-  <!-- Subtle hint on narrow portrait phones -->
-  <div class="mobile-rotate-hint">Xoay ngang điện thoại để xem rõ nhất</div>
+  <!-- Floating Zoom Bar (− to +) -->
+  <div class="zoom-bar" id="zoom-bar" role="group" aria-label="Điều chỉnh kích thước hiển thị">
+    <button type="button" class="zoom-step-btn" id="zoom-out-btn" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+    <input type="range" class="zoom-slider" id="zoom-slider" min="70" max="300" step="5" value="100" aria-label="Tỷ lệ phóng to" />
+    <button type="button" class="zoom-step-btn" id="zoom-in-btn" title="Phóng to" aria-label="Phóng to">+</button>
+    <button type="button" class="zoom-reset-btn" id="zoom-reset-btn" title="Đặt lại vừa khung (100%)">100%</button>
+  </div>
 
   <!-- Main Stage -->
   <main class="stage" id="stage">
-    <div class="hmi-bezel" id="hmi-bezel">
+    <div class="hmi-zoom-sizer" id="hmi-zoom-sizer">
+      <div class="hmi-bezel" id="hmi-bezel">
       <div class="hmi-screen" id="hmi-screen">
         <!-- 1. Header -->
         <header class="hmi-header" id="hmi-header"></header>
@@ -69,10 +91,53 @@
         <div id="hmi-modal-root"></div>
       </div>
     </div>
+    </div>
 
     <!-- Side-by-side reference comparison panel -->
     <section class="ref-side-panel" id="ref-side-panel"></section>
   </main>
+
+  <!-- Lịch xích 2027 Viewer (Excel-style bottom sheet tabs) -->
+  <section class="lichxich-stage" id="lichxich-stage" aria-hidden="true">
+    <div class="lx-frame">
+      <div class="lx-sheet-viewport" id="lx-sheet-viewport">
+        <img id="lx-sheet-img" class="lx-sheet-img fit" src="assets/lich-xich/lich_thang_1_2027.png" alt="Lịch xích 2027" draggable="false" />
+      </div>
+      <div class="lx-excel-tabbar" role="tablist" aria-label="Chọn bảng Lịch xích 2027">
+        <div class="lx-tab-arrows">
+          <button type="button" class="lx-arrow-btn" id="lx-prev-btn" title="Bảng trước" aria-label="Bảng trước">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 3 5 8 10 13"></polyline></svg>
+          </button>
+          <button type="button" class="lx-arrow-btn" id="lx-next-btn" title="Bảng tiếp theo" aria-label="Bảng tiếp theo">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 11 8 6 13"></polyline></svg>
+          </button>
+        </div>
+        <div class="lx-tabs-scroll" id="lx-tabs-scroll">
+          <button type="button" class="lx-tab lx-tab-green" role="tab" data-lx-sheet="nam2027" aria-selected="false">
+            <span class="lx-tab-label">LỊCH BẢO DƯỠNG &nbsp;NĂM 2027</span>
+          </button>
+          <span class="lx-tab-sep" aria-hidden="true"></span>
+          <button type="button" class="lx-tab" role="tab" data-lx-sheet="daumo2027" aria-selected="false">
+            <span class="lx-tab-label">Lịch dầu mỡ 2027</span>
+          </button>
+          <span class="lx-tab-sep" aria-hidden="true"></span>
+          <button type="button" class="lx-tab active" role="tab" data-lx-sheet="t1" aria-selected="true">
+            <span class="lx-tab-label">T1</span>
+          </button>
+        </div>
+        <div class="lx-tab-tools">
+          <a class="lx-pdf-btn" id="lx-pdf-dl" href="assets/lich-xich/pdf/lich_thang_1_2027.pdf" download="lich_thang_1_2027.pdf" title="Tải file PDF của bảng đang xem">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Tải PDF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Zero-module, 100% file:// compatible scripts -->
   <script defer src="js/data-defaults.js"></script>
@@ -86,6 +151,6 @@
   <script defer src="js/screens-doffer.js"></script>
   <script defer src="js/screens-conveyor.js"></script>
   <script defer src="js/screens-machine.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/app.js?v=4"></script>
 </body>
 </html>

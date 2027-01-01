@@ -18,12 +18,20 @@
     showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
   }
 
+  const zoomState = { easyspin: 100, lichxich: 100 };
+  let appMode = 'easyspin';
+
   function updateScale() {
     const stage = document.getElementById('stage');
+    const sizer = document.getElementById('hmi-zoom-sizer');
     const bezel = document.getElementById('hmi-bezel');
     if (!stage || !bezel) return;
     if (document.body.classList.contains('pure-capture')) {
       bezel.style.transform = 'none';
+      if (sizer) {
+        sizer.style.width = '1024px';
+        sizer.style.height = '768px';
+      }
       return;
     }
     const isSide = State.ui.compareMode === 'side';
@@ -31,9 +39,15 @@
     const vh = window.innerHeight;
     const isNarrowSide = isSide && vw <= 900;
     const availW = (isSide && !isNarrowSide) ? vw * 0.52 : vw - 20;
-    const availH = isNarrowSide ? vh * 0.50 : vh - 60;
-    const scale = Math.min(availW / 1052, availH / 796, 1.35);
-    bezel.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    const availH = isNarrowSide ? vh * 0.48 : Math.max(200, vh - 116);
+    const baseScale = Math.min(availW / 1052, availH / 796, 1.35);
+    const finalScale = baseScale * (zoomState.easyspin / 100);
+    bezel.style.transform = 'scale(' + finalScale.toFixed(4) + ')';
+    if (sizer) {
+      sizer.style.width = Math.round(1052 * finalScale) + 'px';
+      sizer.style.height = Math.round(796 * finalScale) + 'px';
+    }
+    stage.classList.toggle('is-zoomed', zoomState.easyspin > 100);
   }
 
   function navigateTo(screenId) {
@@ -819,6 +833,154 @@
       State.route.placeholderInfo = null;
     }
 
+    const stageEl = document.getElementById('stage');
+    const lxStage = document.getElementById('lichxich-stage');
+    const btnLichXich = document.getElementById('wrapper-nav-lichxich');
+    const btnEasySpin = document.getElementById('wrapper-nav-easyspin');
+    const lxImg = document.getElementById('lx-sheet-img');
+    const lxViewport = document.getElementById('lx-sheet-viewport');
+    const lxPdfDl = document.getElementById('lx-pdf-dl');
+    const lxPrevBtn = document.getElementById('lx-prev-btn');
+    const lxNextBtn = document.getElementById('lx-next-btn');
+    const zoomOutBtn = document.getElementById('zoom-out-btn');
+    const zoomInBtn = document.getElementById('zoom-in-btn');
+    const zoomSlider = document.getElementById('zoom-slider');
+    const zoomResetBtn = document.getElementById('zoom-reset-btn');
+
+    const LX_SHEETS = [
+      {
+        id: 'nam2027',
+        img: 'assets/lich-xich/lich_bao_duong_nam_2027.png',
+        pdf: 'assets/lich-xich/pdf/lich_bao_duong_nam_2027.pdf',
+        pdfName: 'lich_bao_duong_nam_2027.pdf',
+        alt: 'LỊCH BẢO DƯỠNG NĂM 2027'
+      },
+      {
+        id: 'daumo2027',
+        img: 'assets/lich-xich/lich_dau_mo_2027.png',
+        pdf: 'assets/lich-xich/pdf/lich_dau_mo_2027.pdf',
+        pdfName: 'lich_dau_mo_2027.pdf',
+        alt: 'Lịch dầu mỡ 2027'
+      },
+      {
+        id: 't1',
+        img: 'assets/lich-xich/lich_thang_1_2027.png',
+        pdf: 'assets/lich-xich/pdf/lich_thang_1_2027.pdf',
+        pdfName: 'lich_thang_1_2027.pdf',
+        alt: 'Kế hoạch bảo trì Tháng 1/2027'
+      }
+    ];
+    let lxActiveId = 't1';
+
+    function clampZoom(v) {
+      return Math.max(70, Math.min(300, Math.round(v / 5) * 5));
+    }
+
+    function syncZoomUI() {
+      const z = zoomState[appMode];
+      if (zoomSlider) zoomSlider.value = String(z);
+      if (zoomResetBtn) zoomResetBtn.textContent = z + '%';
+    }
+
+    function applyLxZoom() {
+      if (!lxImg || !lxViewport) return;
+      const z = zoomState.lichxich;
+      if (z === 100) {
+        lxImg.classList.add('fit');
+        lxImg.classList.remove('zoomed');
+        lxImg.style.width = '';
+        lxViewport.classList.remove('zoomed');
+      } else {
+        lxImg.classList.remove('fit');
+        lxImg.classList.add('zoomed');
+        lxImg.style.width = z + '%';
+        lxViewport.classList.toggle('zoomed', z > 100);
+      }
+    }
+
+    function setActiveZoom(nextPct) {
+      zoomState[appMode] = clampZoom(nextPct);
+      syncZoomUI();
+      if (appMode === 'lichxich') applyLxZoom();
+      else updateScale();
+    }
+
+    function setLxSheet(sheetId) {
+      const idx = LX_SHEETS.findIndex(function (s) { return s.id === sheetId; });
+      const info = LX_SHEETS[idx >= 0 ? idx : 2];
+      lxActiveId = info.id;
+      if (lxImg) {
+        lxImg.src = info.img;
+        lxImg.alt = info.alt;
+      }
+      if (lxPdfDl) {
+        lxPdfDl.href = info.pdf;
+        lxPdfDl.setAttribute('download', info.pdfName);
+      }
+      document.querySelectorAll('[data-lx-sheet]').forEach(function (btn) {
+        const isAct = btn.getAttribute('data-lx-sheet') === info.id;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      if (lxPrevBtn) lxPrevBtn.disabled = (idx <= 0);
+      if (lxNextBtn) lxNextBtn.disabled = (idx >= LX_SHEETS.length - 1);
+      if (lxViewport) { lxViewport.scrollTop = 0; lxViewport.scrollLeft = 0; }
+      applyLxZoom();
+    }
+
+    function setAppMode(mode) {
+      if (!stageEl || !lxStage || !btnLichXich || !btnEasySpin) return;
+      appMode = (mode === 'lichxich') ? 'lichxich' : 'easyspin';
+      const isLx = (appMode === 'lichxich');
+      document.body.classList.toggle('mode-lichxich', isLx);
+      btnLichXich.classList.toggle('active', isLx);
+      btnEasySpin.classList.toggle('active', !isLx);
+      stageEl.style.display = isLx ? 'none' : '';
+      lxStage.classList.toggle('active', isLx);
+      lxStage.setAttribute('aria-hidden', isLx ? 'false' : 'true');
+      syncZoomUI();
+      if (isLx) setLxSheet(lxActiveId);
+      else updateScale();
+    }
+
+    if (btnLichXich && btnEasySpin) {
+      btnLichXich.addEventListener('click', function () { setAppMode('lichxich'); });
+      btnEasySpin.addEventListener('click', function () { setAppMode('easyspin'); });
+    }
+    document.querySelectorAll('[data-lx-sheet]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setLxSheet(btn.getAttribute('data-lx-sheet')); });
+    });
+    if (lxPrevBtn) lxPrevBtn.addEventListener('click', function () {
+      const idx = LX_SHEETS.findIndex(function (s) { return s.id === lxActiveId; });
+      if (idx > 0) setLxSheet(LX_SHEETS[idx - 1].id);
+    });
+    if (lxNextBtn) lxNextBtn.addEventListener('click', function () {
+      const idx = LX_SHEETS.findIndex(function (s) { return s.id === lxActiveId; });
+      if (idx < LX_SHEETS.length - 1) setLxSheet(LX_SHEETS[idx + 1].id);
+    });
+    if (zoomSlider) zoomSlider.addEventListener('input', function () {
+      setActiveZoom(Number(zoomSlider.value));
+    });
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () {
+      setActiveZoom(zoomState[appMode] - 15);
+    });
+    if (zoomInBtn) zoomInBtn.addEventListener('click', function () {
+      setActiveZoom(zoomState[appMode] + 15);
+    });
+    if (zoomResetBtn) zoomResetBtn.addEventListener('click', function () {
+      setActiveZoom(100);
+    });
+    if (lxImg) lxImg.addEventListener('dblclick', function () {
+      setActiveZoom(zoomState.lichxich === 100 ? 150 : 100);
+    });
+    if (params.get('view') === 'lichxich') {
+      const sh = params.get('sheet');
+      if (sh) lxActiveId = sh;
+      setAppMode('lichxich');
+    } else {
+      syncZoomUI();
+      setLxSheet(lxActiveId);
+    }
     const langBtn = document.getElementById('wrapper-lang-btn');
     if (langBtn) {
       langBtn.addEventListener('click', function () {
